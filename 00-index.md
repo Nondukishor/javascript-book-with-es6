@@ -67,3 +67,4 @@
 28. [ফ্রেম ওয়ার্ক লাইব্রেরী নিয়ে খোশ গল্প](23-framework-library-gossip.md) (Gossip with Framework & Library)
 29. [জাভাস্ক্রিপ্টের কীওয়ার্ড](keyword.md)
 30. [কৃতজ্ঞতা স্বীকার](undefined.md)
+31. [জাভাস্ক্রিপ্ট আরও শেখার রিসোর্স](javascript-learning-resources.md)

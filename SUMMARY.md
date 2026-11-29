@@ -70,3 +70,4 @@
 * [ফ্রেমওয়ার্ক লাইব্রেরী নিয়ে খোশ গল্প](23-framework-library-gossip.md)
 * [জাভাস্ক্রিপ্টের বিল্ডইন কী ওয়ার্ড(Javascript Build in keyword)](keyword.md)
 * [কৃতজ্ঞতা স্বীকার](undefined.md)
+* [জাভাস্ক্রিপ্ট আরও শেখার রিসোর্স](javascript-learning-resources.md)

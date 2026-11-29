@@ -261,4 +261,25 @@ watchTvWorker.onmessage = (event) => {
 
 
 
+## await এ অপেক্ষার সময় কোন কোড চলে
+
+```mermaid
+sequenceDiagram
+    participant Main as বাইরের কোড
+    participant Task as async ফাংশন
+    participant Promise as অপেক্ষার Promise
+    Main->>Task: load ডাকা
+    Task->>Promise: await
+    Task-->>Main: Promise ফেরত
+    Main->>Main: পরের synchronous কাজ
+    Promise-->>Task: ফল বা ত্রুটি
+    Task->>Task: await এর পর কাজ বা catch
+```
+
+`await` ফাংশনটির ওই অংশের কাজ স্থগিত করে। যে কোড ফাংশনটিকে ডেকেছে, সে তখন পরের synchronous কাজ চালাতে পারে। Promise fulfilled হলে `await` মানটি দেয়। rejected হলে ওই জায়গায় ত্রুটি ওঠে, যা `try…catch` দিয়ে ধরা যায়।
+
+### বাড়ির কাজ
+
+একটি `async function load()`-এ আগে `"ভেতরে শুরু"`, পরে `await Promise.resolve()`, তারপর `"ভেতরে শেষ"` প্রিন্ট করুন। ফাংশনটি ডেকে পরের লাইনে `"বাইরের কাজ"` প্রিন্ট করুন। তিনটি লাইনের ক্রম আগে লিখে তারপর চালান। পরে `Promise.reject(new Error("ব্যর্থ"))` দিয়ে `catch` পরীক্ষা করুন।
+
 [^1]: 

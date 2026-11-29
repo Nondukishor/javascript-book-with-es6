@@ -178,3 +178,23 @@ output:
 fulfilled
 rejected
 ```
+
+## প্রমিসের অবস্থা
+
+```mermaid
+stateDiagram-v2
+    state "Pending: ফলের অপেক্ষা" as Pending
+    state "Fulfilled: সফল মান" as Fulfilled
+    state "Rejected: ব্যর্থতার কারণ" as Rejected
+    [*] --> Pending
+    Pending --> Fulfilled: সফলভাবে শেষ
+    Pending --> Rejected: ব্যর্থ হয়ে শেষ
+    Fulfilled --> [*]
+    Rejected --> [*]
+```
+
+একটি Promise অপেক্ষমাণ অবস্থায় শুরু হয়। ফল এলে fulfilled হয়, ব্যর্থ হলে rejected হয়। দুই ক্ষেত্রেই সেটি settled। একটি settled Promise-এর অবস্থা আর বদলায় না। পরের `.then()` থেকে তৈরি হওয়া Promise-এর অবস্থা আলাদাভাবে নির্ধারিত হয়।
+
+### বাড়ির কাজ
+
+একটি `checkStock(quantity)` ফাংশন বানান। ১ থেকে ৫ পর্যন্ত পূর্ণসংখ্যা পেলে এটি fulfilled Promise ফেরত দেবে। বাকি ইনপুটে `Error` দিয়ে rejected Promise ফেরত দেবে। ১, ৫, ০, ৬ ও ১.৫ দিয়ে পরীক্ষা করুন এবং `.then()` ও `.catch()` কোন পথে চলে লিখুন।

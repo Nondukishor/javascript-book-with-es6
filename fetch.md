@@ -116,3 +116,22 @@ fetch(apiUrl, options)
   })
   .catch(error => console.error('Error:', error));
 ```
+
+## ফেচের সাফল্য ও দুই ধরনের ব্যর্থতা
+
+```mermaid
+flowchart TD
+    Start["fetch দিয়ে GET অনুরোধ"] --> Response{"HTTP response পাওয়া গেছে?"}
+    Response -->|না| Network["নেটওয়ার্ক বা অনুরোধের ত্রুটি"]
+    Response -->|হ্যাঁ| Status{"response.ok কি true?"}
+    Status -->|না| HTTP["HTTP স্ট্যাটাস দেখান"]
+    Status -->|হ্যাঁ| Parse{"JSON পড়া গেল?"}
+    Parse -->|না| Bad["ডেটার ফরম্যাটে ত্রুটি"]
+    Parse -->|হ্যাঁ| Success["ডেটা দেখান"]
+```
+
+সার্ভারের ৪০৪ রেসপন্সও একটি HTTP response। তাই `fetch()` থেকে রেসপন্স পেলেই কাজ সফল ধরে নেওয়া যায় না। `response.ok` দিয়ে ২০০ থেকে ২৯৯ পর্যন্ত স্ট্যাটাস দেখুন। JSON চাওয়া হলে এরপর `response.json()` ডাকুন। সফল HTTP রেসপন্সেও ভুল JSON থাকলে সেটি পড়া ব্যর্থ হতে পারে।
+
+### বাড়ির কাজ
+
+স্থানীয় HTTP সার্ভারে `data.json` নামে একটি বৈধ JSON ফাইল ও `broken.json` নামে ভুল JSON ফাইল রাখুন। বৈধ ফাইল, অনুপস্থিত ফাইল ও ভুল JSON ফাইলের জন্য তিনটি আলাদা বার্তা দেখান। পেজ খোলা রেখেই স্থানীয় সার্ভার বন্ধ করে নেটওয়ার্ক ত্রুটির পথটিও পরীক্ষা করুন।
